@@ -25,6 +25,7 @@ RAW_MAP_PIXEL_DIR: Path = RAW_MAP_DIR / "pixel"
 RAW_WORLDPOP_DIR: Path = RAW_DIR / "worldpop"
 RAW_CHIRPS_DIR: Path = RAW_DIR / "chirps"
 RAW_DEM_DIR: Path = RAW_DIR / "dem"
+RAW_WHO_DIR: Path = RAW_DIR / "who"
 
 DISTRICT_POINTS_CSV: Path = PROCESSED_DIR / "district_points.csv"
 DISTRICT_INCIDENCE_CSV: Path = PROCESSED_DIR / "district_year_incidence.csv"
