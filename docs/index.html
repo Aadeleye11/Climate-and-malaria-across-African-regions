@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rwanda Malaria Explorer</title>
+  <meta name="description" content="Explore Rwanda's malaria data 2000-2025: what a widely used model estimated vs what clinics reported, district by district, with climate.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <p class="eyebrow">Rwanda · malaria · 2000–2025</p>
+      <h1>The model said malaria was falling. The clinics said otherwise.</h1>
+      <p class="lede">
+        Between 2012 and 2017 Rwanda's reported malaria rose about 19-fold. The Malaria Atlas Project (MAP) model,
+        a standard source of district-level malaria estimates, barely moved. Explore both, district by district,
+        and change how the data is shown to see how each choice changes what you conclude.
+      </p>
+    </header>
+
+    <section class="readout" aria-live="polite">
+      <div class="readout-year">
+        <span class="label">Year</span>
+        <span class="big" id="readout-year">2017</span>
+      </div>
+      <div class="readout-stat">
+        <span class="label">WHO estimate</span>
+        <span class="big who" id="readout-who">–</span>
+        <span class="unit">cases per 1,000</span>
+      </div>
+      <div class="readout-stat">
+        <span class="label">MAP model</span>
+        <span class="big map" id="readout-map">–</span>
+        <span class="unit">cases per 1,000</span>
+      </div>
+      <p class="readout-gap" id="readout-gap"></p>
+    </section>
+
+    <section class="controls" aria-label="Controls">
+      <div class="control control-year">
+        <button type="button" id="play" class="play" aria-label="Play through the years">▶</button>
+        <label for="year" class="visually-hidden">Year</label>
+        <input type="range" id="year" min="2000" max="2025" step="1" value="2017">
+        <span class="year-ends"><span>2000</span><span>2025</span></span>
+      </div>
+
+      <div class="control">
+        <span class="control-label" id="metric-label">Map shows</span>
+        <div class="segmented" role="group" aria-labelledby="metric-label" data-control="metric">
+          <button type="button" data-value="incidence" aria-pressed="true">MAP incidence</button>
+          <button type="button" data-value="change" aria-pressed="false">Change since 2011</button>
+          <button type="button" data-value="rain" aria-pressed="false">Rain vs normal</button>
+          <button type="button" data-value="temp" aria-pressed="false">Temperature vs normal</button>
+        </div>
+      </div>
+
+      <div class="control">
+        <span class="control-label" id="scale-label">Map colour scale</span>
+        <div class="segmented" role="group" aria-labelledby="scale-label" data-control="colorScale">
+          <button type="button" data-value="fixed" aria-pressed="true">Same for all years</button>
+          <button type="button" data-value="yearly" aria-pressed="false">Rescale each year</button>
+        </div>
+      </div>
+
+      <div class="control">
+        <span class="control-label" id="axis-label">National chart</span>
+        <div class="segmented" role="group" aria-labelledby="axis-label" data-control="axis">
+          <button type="button" data-value="linear" aria-pressed="true">Linear (absolute gap)</button>
+          <button type="button" data-value="log" aria-pressed="false">Log (ratio)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" aria-live="polite">
+      <h2>How this view is built</h2>
+      <p id="how-text"></p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <header class="card-head">
+          <h2 id="map-title">District map</h2>
+          <p class="card-sub" id="map-sub"></p>
+        </header>
+        <div class="map-wrap" id="map"></div>
+        <div class="legend" id="legend"></div>
+        <p class="hint">Hover a district for values · click to see its history below</p>
+      </article>
+
+      <article class="card">
+        <header class="card-head">
+          <h2>National: model vs reported</h2>
+          <p class="card-sub">Cases per 1,000 per year. Shaded: 2012–2017 surge in WHO data.</p>
+        </header>
+        <div class="chart" id="national"></div>
+        <div class="series-legend" id="national-legend"></div>
+        <p class="hint">Hover for values · click a year to jump there</p>
+      </article>
+    </section>
+
+    <section class="card card-wide">
+      <header class="card-head">
+        <h2 id="district-title">District</h2>
+        <p class="card-sub" id="district-sub"></p>
+      </header>
+      <div class="district-grid">
+        <div>
+          <h3 class="mini-title">MAP incidence with 95% uncertainty band</h3>
+          <div class="chart chart-small" id="district-incidence"></div>
+        </div>
+        <div>
+          <h3 class="mini-title" id="district-climate-title">Rainfall vs this district's normal</h3>
+          <div class="chart chart-small" id="district-climate"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-wide">
+      <header class="card-head card-head-row">
+        <div>
+          <h2>The numbers</h2>
+          <p class="card-sub" id="table-sub">Every district for the selected year.</p>
+        </div>
+        <button type="button" id="table-toggle" class="text-button" aria-expanded="false" aria-controls="table-wrap">Show table</button>
+      </header>
+      <div class="table-wrap" id="table-wrap" hidden></div>
+    </section>
+
+    <section class="takeaways">
+      <h2>What to take away</h2>
+      <ul>
+        <li><strong>A model can miss the event that matters most.</strong> In 2017 WHO's estimate was about 11× MAP's.
+          Anyone studying the surge with MAP alone would be explaining something that isn't in their data.</li>
+        <li><strong>In MAP's estimates, next year looks like this year.</strong> "Same as last year" predicted MAP's district
+          values better than any model, and adding climate made every model worse.</li>
+        <li><strong>The real surge years were warm and dry.</strong> 2012–2017 was warmer and drier than average, and 2017 was the
+          driest year on record. That's suggestive, not proof: bed nets, spraying and drug resistance changed too.</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <p>
+        <strong>Sources.</strong> Malaria Atlas Project (P. falciparum incidence, GBD 2025 release; CC BY 3.0),
+        population-weighted to districts with WorldPop. WHO Global Health Observatory (estimated incidence per 1,000 at risk;
+        reported confirmed cases; CC BY-NC-SA 3.0 IGO). Rainfall: CHIRPS v3. Temperature: NASA POWER, adjusted to district
+        elevation (Copernicus DEM). Boundaries: geoBoundaries.
+      </p>
+      <p>
+        Burera is hatched: MAP estimates 0 there in every year, treating it as having no stable transmission. Anomalies compare
+        each district with its own 1999–2025 normal. Full method, limitations and code:
+        <a href="https://github.com/Aadeleye11/Climate-and-malaria-across-African-regions">project repository</a>.
+      </p>
+    </footer>
+  </main>
+
+  <div class="tooltip" id="tooltip" role="status" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="data/rwanda.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

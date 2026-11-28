@@ -8,6 +8,13 @@
 
 ![Rwanda's 2012-2017 malaria surge appears in WHO's numbers, not in MAP's model](figures/fig1_national_trend.png)
 
+### Explore it yourself
+
+**[Interactive explorer](docs/index.html)**: move through 2000-2025, switch the map between MAP incidence, change
+since 2011, rainfall and temperature, click any district for its history, and change how the data is drawn
+(fixed vs per-year colour scale, linear vs log axis). A short note explains what each choice does to the
+picture. To open it, clone the repo and open `docs/index.html` in a browser; no server or build step is needed.
+
 ## The story of this project
 
 ### Where it started: did climate drive the surge?
@@ -213,6 +220,7 @@ years. Whether climate *caused* it remains open, and testing it properly needs m
    POWER, CHIRPS, elevation, WHO) downloads automatically and is cached in `data/raw/`. The first run takes about
    30 minutes (mostly CHIRPS); later runs work offline.
 4. `pytest -q` runs the unit tests.
+5. `python -m src.export_web` rebuilds the explorer's data file (`docs/data/rwanda.js`) from the processed tables.
 
 The processed tables in `data/processed/` are committed, so notebooks 02 and 03 can run without step 2.
 
