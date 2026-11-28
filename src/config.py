@@ -20,7 +20,12 @@ FIGURES_DIR: Path = ROOT / "figures"
 MAP_NATIONAL_CSV: Path = RAW_MAP_DIR / "National Unit-data.csv"
 MAP_SUBNATIONAL_CSV: Path = RAW_MAP_DIR / "Subnational Unit-data.csv"
 
+MAP_PIXEL_ZIP: Path = RAW_MAP_DIR / "2026_GBD2025_Global_Pf_Incidence_Rate_2000.zip"
+RAW_MAP_PIXEL_DIR: Path = RAW_MAP_DIR / "pixel"
+RAW_WORLDPOP_DIR: Path = RAW_DIR / "worldpop"
+
 DISTRICT_POINTS_CSV: Path = PROCESSED_DIR / "district_points.csv"
+DISTRICT_INCIDENCE_CSV: Path = PROCESSED_DIR / "district_year_incidence.csv"
 
 # --- Geography -------------------------------------------------------------
 COUNTRY_ISO3: str = "RWA"
