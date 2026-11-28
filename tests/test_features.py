@@ -132,3 +132,25 @@ def test_add_anomalies_uses_each_districts_own_mean_and_std():
     out = features.add_anomalies(year, ["rain_total_mm"])
     # Same pattern around different means -> identical anomalies: -1, 0, +1 for both districts.
     assert out["rain_anomaly"].tolist() == pytest.approx([-1.0, 0.0, 1.0, -1.0, 0.0, 1.0])
+
+
+# --- eda.two_way_demean ------------------------------------------------------
+
+def test_two_way_demean_removes_district_and_year_effects():
+    from src import eda
+
+    # value = district effect + year effect + one "shock" in (B, 2011).
+    district_effect = {"A": 10.0, "B": 50.0}
+    year_effect = {2010: 0.0, 2011: 5.0, 2012: -2.0}
+    rows = []
+    for d, de in district_effect.items():
+        for y, ye in year_effect.items():
+            shock = 3.0 if (d, y) == ("B", 2011) else 0.0
+            rows.append({"district": d, "year": y, "x": de + ye + shock})
+    out = eda.two_way_demean(pd.DataFrame(rows), ["x"])
+
+    # Without the shock everything would be 0; the within values must sum to 0 per district and per year.
+    assert out.groupby("district")["x_within"].sum().abs().max() == pytest.approx(0.0, abs=1e-9)
+    assert out.groupby("year")["x_within"].sum().abs().max() == pytest.approx(0.0, abs=1e-9)
+    # The shocked cell is the most positive one.
+    assert out.loc[out["x_within"].idxmax(), ["district", "year"]].tolist() == ["B", 2011]
