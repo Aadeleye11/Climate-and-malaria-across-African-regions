@@ -31,6 +31,7 @@ DISTRICT_POINTS_CSV: Path = PROCESSED_DIR / "district_points.csv"
 DISTRICT_INCIDENCE_CSV: Path = PROCESSED_DIR / "district_year_incidence.csv"
 DISTRICT_MONTH_CLIMATE_CSV: Path = PROCESSED_DIR / "district_month_climate.csv"
 DISTRICT_ELEVATION_CSV: Path = PROCESSED_DIR / "district_elevation.csv"
+DISTRICT_YEAR_CSV: Path = PROCESSED_DIR / "district_year.csv"
 
 # --- Geography -------------------------------------------------------------
 COUNTRY_ISO3: str = "RWA"
