@@ -1,0 +1,11 @@
+model,family,features,target,MAE,RMSE,skill_vs_persistence,top10_overlap,n
+persistence,persistence,-,-,7.338,10.249,0.0,8.706,493
+ridge_lag_log,ridge,lag only,log,8.648,11.743,-0.179,8.706,493
+ridge_lag_raw,ridge,lag only,raw,8.87,11.549,-0.209,8.706,493
+gbm_lag_raw,gbm,lag only,raw,9.174,12.566,-0.25,8.235,493
+gbm_lag_log,gbm,lag only,log,9.382,12.916,-0.279,8.176,493
+ridge_lag+climate_log,ridge,lag + climate,log,9.401,12.916,-0.281,8.471,493
+ridge_lag+climate_raw,ridge,lag + climate,raw,10.353,12.85,-0.411,8.412,493
+gbm_lag+climate_log,gbm,lag + climate,log,10.49,14.346,-0.43,8.353,493
+gbm_lag+climate_raw,gbm,lag + climate,raw,11.29,14.9,-0.539,8.294,493
+district_mean,district_mean,-,-,32.124,42.691,-3.378,7.059,493
