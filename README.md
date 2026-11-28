@@ -1,27 +1,61 @@
-# Did Climate Drive Rwanda's Malaria Resurgence?
+# Rwanda's Malaria Resurgence: What Modelled Estimates Miss
 
-> I combined Malaria Atlas Project estimates with CHIRPS and NASA climate data to test whether climate explains
-> Rwanda's 2012-2017 malaria resurgence. I found that MAP's modelled estimates miss the surge almost entirely
-> (64 vs WHO's 711 cases per 1,000 at the 2017 peak). Climate adds no predictive value beyond last year's incidence
-> for MAP's district values. But nationally, the surge years were unusually warm and dry.
+> **In one sentence:** I set out to test whether climate drove Rwanda's 2012-2017 malaria surge, and found a more
+> basic problem first: the most widely used modelled malaria estimates (Malaria Atlas Project) don't show the surge
+> at all. They give 64 cases per 1,000 at the 2017 peak, against WHO's case-based 711. In those modelled estimates,
+> climate adds nothing beyond last year's numbers. In the real, case-based data, the surge years were unusually warm
+> and dry.
 
 ![Rwanda's 2012-2017 malaria surge appears in WHO's numbers, not in MAP's model](figures/fig1_national_trend.png)
 
-## The problem
+## The story of this project
 
-Rwanda cut malaria sharply in the 2000s: WHO's estimated incidence fell from 180 cases per 1,000 people in 2000
+### Where it started: did climate drive the surge?
+
+Rwanda cut malaria sharply in the 2000s. WHO's estimated incidence fell from 180 cases per 1,000 people in 2000
 to 37 in 2011. Then it rose every year to **711 per 1,000 in 2017**, before falling again to 54 by 2023
 (WHO Global Health Observatory). Researchers have debated how much of this was driven by climate and how much by
 other factors such as insecticide resistance, changes in bed-net and spraying campaigns, drug resistance and
 population movement ([Karema et al. 2020](https://doi.org/10.1186/s12936-020-03407-1);
-[Hay et al. 2002](https://doi.org/10.1016/s1471-4922(02)02374-7)). For health planners the question matters:
+[Hay et al. 2002](https://doi.org/10.1016/s1471-4922(02)02374-7)). The question matters for health planning:
 if climate drives malaria, climate data could help forecast where and when to send resources.
 
-## Questions
+The original plan was the standard approach: take district-level malaria estimates from the
+**Malaria Atlas Project (MAP)**, the main source of sub-national malaria estimates used in research and planning,
+join them to rainfall and temperature, and ask three questions:
 
-1. Does district-level malaria data show the post-2012 resurgence, and where was it worst?
+1. Does the district data show the post-2012 resurgence, and where was it worst?
 2. How do rainfall and temperature line up with district incidence over time?
-3. Can climate improve next-year predictions of district incidence beyond a simple "same as last year" baseline?
+3. Can climate improve next-year predictions beyond a simple "same as last year" baseline?
+
+### The turning point: the data didn't contain the event
+
+The first sanity check, before any climate work, was simply to plot MAP's numbers. **The surge wasn't there.**
+While WHO's case-based estimate rose 19-fold from 2011 to 2017 (37 -> 711 per 1,000), MAP's model estimate
+*fell slightly* (71 -> 64). The surge isn't hidden by averaging either: no district in MAP's data comes close,
+even at the top of its uncertainty range.
+
+That changed what the project could answer. Asking "did climate cause the surge?" with data that doesn't show the
+surge would be explaining something that isn't there. So the project was reframed around the gap itself, while still
+running the full climate analysis as planned, because *how* climate relates to modelled estimates is part of the story.
+
+### What the project answers now
+
+| Question | Answer |
+|---|---|
+| **Do the standard modelled estimates capture Rwanda's resurgence?** *(the main question)* | **No.** MAP's estimates miss it almost entirely (64 vs 711 per 1,000 in 2017; the two series are uncorrelated over 2000-2024). |
+| Where did MAP's district values rise after 2011? *(original Q1)* | Only in a few, mostly southern, districts, and only slightly (largest: Gisagara +45%). Not a highland pattern. |
+| How does climate relate to MAP's district incidence? *(original Q2)* | Weakly, once geography and national trends are removed. 2 of 3 published hypotheses are partly or weakly supported; the highland temperature effect is not. |
+| Does climate improve next-year predictions of MAP's values? *(original Q3)* | **No.** "Same as last year" beats every model, and adding climate makes every model worse. |
+| Did the *real* surge years have unusual climate? *(added after the turning point)* | **Somewhat.** 2012-2017 was warmer and drier than average, and 2017 was the driest year on record. That's suggestive, not proof. |
+
+### Why it matters
+
+- **For anyone using modelled malaria estimates:** they're used for research, burden estimates and funding decisions.
+  This is a concrete case where they missed a major resurgence when it mattered most. Check them against reported
+  case data before drawing conclusions.
+- **For the climate question:** the project shows what *can't* answer it (annual modelled estimates) and what could:
+  monthly reported district cases plus data on bed nets, spraying and resistance.
 
 ## Data
 
@@ -108,9 +142,11 @@ incidence are weak (all |r| <= 0.21):
 
 </details>
 
-**Bottom line:** in MAP's estimates, malaria is highly persistent and climate adds nothing beyond last year's value.
-That says more about the limits of modelled estimates than about climate. The real surge, visible only in case-based
-data, coincided with warm, dry years. Testing that properly needs reported district case data.
+**Bottom line:** the project began by asking whether climate drove Rwanda's malaria surge, and ended up showing that
+the standard modelled data can't answer that question, because it doesn't contain the surge. In MAP's estimates,
+malaria is highly persistent and climate adds nothing beyond last year's value. That says more about the limits of
+modelled estimates than about climate. The real surge, visible only in case-based data, coincided with warm, dry
+years. Whether climate *caused* it remains open, and testing it properly needs monthly reported district case data.
 
 ## Method (short)
 
