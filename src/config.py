@@ -20,6 +20,8 @@ FIGURES_DIR: Path = ROOT / "figures"
 MAP_NATIONAL_CSV: Path = RAW_MAP_DIR / "National Unit-data.csv"
 MAP_SUBNATIONAL_CSV: Path = RAW_MAP_DIR / "Subnational Unit-data.csv"
 
+DISTRICT_POINTS_CSV: Path = PROCESSED_DIR / "district_points.csv"
+
 # --- Geography -------------------------------------------------------------
 COUNTRY_ISO3: str = "RWA"
 N_DISTRICTS: int = 30  # used for climate sampling points
