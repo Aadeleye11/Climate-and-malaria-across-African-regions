@@ -92,7 +92,21 @@ incidence are weak (all |r| <= 0.21):
 | **H2:** moderate monthly rain (87-223 mm) raises risk; extremes lower it | **Partly.** More moderate-rain months last year -> slightly higher incidence (r = +0.12, 95% interval +0.06 to +0.17), but no upside-down U: wetter years had less malaria |
 | **H3:** climate acts with a lag | **Weak support.** Previous-year links similar or slightly stronger than same-year |
 
-*(Figures 5-9; details in notebooks 02 and 03.)*
+*(Details in notebooks 02 and 03.)*
+
+<details>
+<summary><b>All figures</b> (click to expand)</summary>
+
+| | |
+|---|---|
+| **Fig 2.** MAP incidence for all 30 districts, with 95% intervals | ![](figures/fig2_district_small_multiples.png) |
+| **Fig 5.** Rainfall vs incidence, coloured by period | ![](figures/fig5_rain_vs_incidence.png) |
+| **Fig 6.** Temperature vs incidence, coloured by period | ![](figures/fig6_temp_vs_incidence.png) |
+| **Fig 7.** Climate-incidence correlations: raw vs within-district | ![](figures/fig7_correlation_heatmap.png) |
+| **Fig 8.** Predicted vs actual: persistence and the best learned model | ![](figures/fig8_pred_vs_actual.png) |
+| **Fig 9.** Skill vs persistence by year, with and without climate | ![](figures/fig9_skill_by_year.png) |
+
+</details>
 
 **Bottom line:** in MAP's estimates, malaria is highly persistent and climate adds nothing beyond last year's value.
 That says more about the limits of modelled estimates than about climate. The real surge, visible only in case-based
